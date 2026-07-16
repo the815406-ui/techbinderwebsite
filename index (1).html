@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backshot | 2026 CADathon Tech Binder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            --primary: #0A2540;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .font-display {
+            font-family: 'Space Grotesk', 'Inter', system_ui, sans-serif;
+            font-weight: 600;
+        }
+
+        .tech-header {
+            background: linear-gradient(135deg, #0A2540 0%, #1E3A5F 100%);
+        }
+
+        .section-header {
+            font-size: 2.25rem;
+            line-height: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+
+        .nav-active {
+            color: #3B82F6;
+            font-weight: 600;
+        }
+
+        .frc-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .frc-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -12px rgb(0 0 0 / 0.1), 0 10px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .spec-table {
+            border: 1px solid #e5e7eb;
+        }
+
+        .spec-table th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        .nav-scrolled {
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        .mech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .tech-badge {
+            background-color: #0A2540;
+            color: white;
+            font-size: 0.75rem;
+            padding: 0.125rem 0.625rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            letter-spacing: -.5px;
+        }
+
+        .metric {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .cad-placeholder {
+            background: linear-gradient(145deg, #f1f5f9, #e0e7ff);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cad-placeholder::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent 20%,
+                rgba(255,255,255,0.3) 50%,
+                transparent 80%
+            );
+            animation: shine 2.5s infinite linear;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(300%); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+    <!-- Navbar -->
+    <nav id="navbar" class="bg-white border-b border-slate-200 sticky top-0 z-50 transition-all">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="px-8 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-x-4">
+                    <!-- Logo -->
+                    <div class="flex items-center gap-x-3">
+                        <div class="w-11 h-11 bg-[#0A2540] flex items-center justify-center rounded-2xl shadow-inner">
+                            <span class="text-white font-display text-3xl font-black tracking-tighter">CAD</span>
+                        </div>
+                        <div>
+                            <span class="font-display text-3xl font-extrabold tracking-tighter">Tech Binder</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Desktop Nav -->
+                <div class="hidden md:flex items-center gap-x-8 text-sm">
+                    <a href="#overview" onclick="document.getElementById('overview').scrollIntoView({ behavior: 'smooth' }); return false;" class="nav-link px-3 py-1.5 text-slate-600 hover:text-slate-900 font-medium">Overview</a>
+                    <a href="#drivetrain" onclick="document.getElementById('drivetrain').scrollIntoView({ behavior: 'smooth' }); return false;" class="nav-link px-3 py-1.5 text-slate-600 hover:text-slate-900 font-medium">Drivetrain</a>
+                    <a href="#mechanisms" onclick="document.getElementById('mechanisms').scrollIntoView({ behavior: 'smooth' }); return false;" class="nav-link px-3 py-1.5 text-slate-600 hover:text-slate-900 font-medium">Mechanisms</a>
+                    <a href="#cad" onclick="document.getElementById('cad').scrollIntoView({ behavior: 'smooth' }); return false;" class="nav-link px-3 py-1.5 text-slate-600 hover:text-slate-900 font-medium">CAD</a>
+                </div>
+                
+                <div class="flex items-center gap-x-3">
+                    <!-- Year badge -->
+                    <div class="hidden sm:flex items-center bg-slate-100 text-slate-700 text-xs font-bold px-3.5 py-1.5 rounded-3xl">
+                        <span class="font-mono">2026</span>
+                    </div>
+                    
+                    <!-- Download Button -->
+                    <button onclick="downloadBinder()" 
+                            class="flex items-center px-5 py-2.5 bg-[#0A2540] hover:bg-slate-900 transition-colors text-white text-sm font-semibold rounded-3xl shadow-sm">
+                        <i class="fa-solid fa-download mr-2.5"></i>
+                        <span class="hidden sm:inline">Download PDF</span>
+                        <span class="sm:hidden">PDF</span>
+                    </button>
+                    
+                    <!-- Mobile Menu -->
+                    <div class="md:hidden">
+                        <button id="mobile-menu-btn" class="w-10 h-10 flex items-center justify-center text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-2xl transition-colors">
+                            <i class="fa-solid fa-bars text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero / Header -->
+    <header class="tech-header text-white">
+        <div class="max-w-screen-2xl mx-auto px-8 pt-10 pb-14">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Hero Text -->
+                <div class="lg:col-span-7">
+                    <div class="flex items-center gap-x-3 mb-5">
+                        <div class="tech-badge px-4 py-1 flex items-center">
+                            <i class="fa-solid fa-robot mr-2"></i> 
+                            <span class="font-bold text-xs tracking-wider">CADATHON 2026</span>
+                        </div>
+                    </div>
+                    
+                    <h1 class="font-display text-6xl lg:text-7xl font-black tracking-tighter leading-none">
+                        Backshot
+                    </h1>
+                    <p class="mt-3 text-2xl text-blue-200 font-medium tracking-tight">2026 CADathon Technical Binder</p>
+                    
+                    <div class="mt-6 max-w-md">
+                        <p class="text-blue-100 text-lg">Comprehensive CAD and mechanical documentation for our 2026 robot design. Includes design decisions, specifications, and CAD details.</p>
+                    </div>
+                    
+                    <div class="flex items-center gap-x-3 mt-8">
+                        <button onclick="document.getElementById('overview').scrollIntoView({ behavior: 'smooth' })" 
+                                class="px-7 py-3.5 bg-white text-[#0A2540] font-bold text-sm flex items-center justify-center rounded-3xl hover:bg-slate-100 transition-all shadow-lg">
+                            <span>Explore Binder</span>
+                            <i class="fa-solid fa-arrow-right ml-3"></i>
+                        </button>
+                        
+                        <button onclick="document.getElementById('cad').scrollIntoView({ behavior: 'smooth' })" 
+                                class="px-6 py-3.5 flex items-center justify-center border border-white/30 hover:bg-white/10 text-white transition-colors text-sm font-semibold rounded-3xl">
+                            <i class="fa-solid fa-cube mr-2"></i> 
+                            <span>View CAD</span>
+                        </button>
+                    </div>
+                    
+                        <div class="flex items-center gap-x-4 mt-8 text-sm">
+                        </div>
+                </div>
+                
+                <!-- Robot Hero Image -->
+                <div class="lg:col-span-5">
+                    <div class="relative bg-white/10 border border-white/20 backdrop-blur-xl rounded-3xl p-2 shadow-2xl overflow-hidden">
+                        <img src="https://picsum.photos/id/1018/800/630" alt="Backshot 2026 Robot CAD" 
+                             class="w-full h-auto rounded-2xl shadow-inner object-cover aspect-[16/13]">
+                        
+                        <div class="absolute top-4 right-4 px-3 py-1 bg-black/60 backdrop-blur-md text-white text-xs font-bold tracking-wider flex items-center gap-x-1.5 rounded-3xl px-3.5 py-[5px]">
+                            <i class="fa-solid fa-robot"></i>
+                            <span class="font-mono text-xs">Backshot</span>
+                        </div>
+                        
+                        <div class="absolute bottom-4 left-4 px-3 py-1 bg-white/90 text-[#0A2540] text-xs font-extrabold tracking-wider flex items-center gap-x-1.5 rounded-2xl px-3 py-1">
+                            <div>
+                                <span class="font-bold">Crystal Caverns</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Quick Stats Bar -->
+    <div class="max-w-screen-2xl mx-auto px-8 -mt-5 relative z-10">
+        <div class="bg-white border border-slate-200 shadow-xl shadow-slate-200/70 rounded-3xl px-6 py-4 grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-y-4 gap-x-2">
+            <div class="flex items-center justify-center md:justify-start gap-x-3 px-4">
+                <div>
+                    <div class="text-xs font-bold tracking-wider text-slate-500">WEIGHT</div>
+                    <div class="metric text-3xl font-extrabold tracking-tighter">[118] <span class="text-base font-semibold text-slate-400">lbs</span></div>
+                </div>
+            </div>
+            <div class="flex items-center justify-center md:justify-start gap-x-3 px-4">
+                <div>
+                    <div class="text-xs font-bold tracking-wider text-slate-500">DRIVETRAIN</div>
+                    <div class="metric text-3xl font-extrabold tracking-tighter">SWERVE</div>
+                    <div class="text-xs font-semibold text-emerald-700">4x [MK4i]</div>
+                </div>
+            </div>
+            <div class="flex items-center justify-center md:justify-start gap-x-3 px-4">
+                <div>
+                    <div class="text-xs font-bold tracking-wider text-slate-500">TOP SPEED</div>
+                    <div class="metric text-3xl font-extrabold tracking-tighter">[17.4] <span class="text-base font-semibold text-slate-400">ft/s</span></div>
+                </div>
+            </div>
+            <div class="flex items-center justify-center md:justify-start gap-x-3 px-4">
+                <div>
+                    <div class="text-xs font-bold tracking-wider text-slate-500">MOTORS</div>
+                    <div class="metric text-3xl font-extrabold tracking-tighter">[14]</div>
+                    <div class="text-xs font-semibold text-emerald-700">[NEO + Kraken]</div>
+                </div>
+            </div>
+            <div class="col-span-2 sm:col-span-1 md:col-span-1 flex items-center justify-center md:justify-start px-4 border-t md:border-t-0 md:border-l border-slate-200 pt-4 md:pt-0">
+                <div class="text-center md:text-left w-full">
+                    <div class="text-xs font-bold tracking-wider text-slate-500">DESIGN TIME</div>
+                    <div class="flex items-baseline gap-x-1 justify-center md:justify-start">
+                        <span class="metric text-3xl font-extrabold tracking-tighter">[42]</span>
+                        <span class="font-extrabold text-sm text-emerald-700">hrs</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Overview Section -->
+    <div id="overview" class="binder-section max-w-screen-2xl mx-auto px-8 pt-14 pb-8">
+        <div class="flex items-end justify-between mb-6">
+            <div>
+                <span class="font-display text-xs font-extrabold tracking-[1px] text-blue-600">CHAPTER 01</span>
+                <h2 class="section-header">Overview</h2>
+            </div>
+        </div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7">
+            <!-- About -->
+            <div class="lg:col-span-7 bg-white border border-slate-200 rounded-3xl p-7">
+                <h3 class="font-bold text-xl mb-4">About Backshot</h3>
+                <div class="prose prose-slate max-w-none text-[15px]">
+                    <p>Backshot is a 2026 CADathon robot design. Designed around a high-mobility swerve drivetrain and a versatile scoring mechanism capable of handling the crystal and the gemstone.</p>
+                    
+                    <p class="mt-3">The design emphasizes modularity and serviceability. It features a robust superstructure with integrated vision mounting points and high-accuracy scoring geometry.</p>
+                </div>
+                
+                <div class="mt-6 pt-5 border-t flex items-center gap-x-5 text-sm">
+                    <div>
+                        <span class="font-semibold">Lead CAD Designers:</span> 
+                        <span class="text-slate-700">[Name 1], [Name 2]</span>
+                    </div>
+                    <div class="h-3 w-px bg-slate-200"></div>
+                    <div>
+                        <span class="font-semibold">CAD Captain:</span> 
+                        <span class="text-slate-700">[Name]</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lg:col-span-5 bg-white border border-slate-200 rounded-3xl p-7">
+                <h3 class="font-bold text-xl mb-4">Key Design Goals</h3>
+                <div class="space-y-3">
+                    <div class="flex gap-x-3 items-start">
+                        <i class="fa-solid fa-check-circle text-emerald-500 mt-0.5"></i>
+                        <div>
+                            <span class="font-semibold">Rapid scoring cycle time</span>
+                            <span class="block text-xs text-slate-500">Target: &lt;[3.2]s cycles</span>
+                        </div>
+                    </div>
+                    <div class="flex gap-x-3 items-start">
+                        <i class="fa-solid fa-check-circle text-emerald-500 mt-0.5"></i>
+                        <div>
+                            <span class="font-semibold">High mobility &amp; field traversal</span>
+                            <span class="block text-xs text-slate-500">[17.4] ft/s max speed</span>
+                        </div>
+                    </div>
+                    <div class="flex gap-x-3 items-start">
+                        <i class="fa-solid fa-check-circle text-emerald-500 mt-0.5"></i>
+                        <div>
+                            <span class="font-semibold">Field element agnostic scoring</span>
+                            <span class="block text-xs text-slate-500">[Element 1] &amp; [Element 2] support</span>
+                        </div>
+                    </div>
+                    <div class="flex gap-x-3 items-start">
+                        <i class="fa-solid fa-check-circle text-emerald-500 mt-0.5"></i>
+                        <div>
+                            <span class="font-semibold">Modular &amp; serviceable design</span>
+                            <span class="block text-xs text-slate-500">Subsystems replaceable in &lt;[12] mins</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Drivetrain Section -->
+    <div id="drivetrain" class="binder-section max-w-screen-2xl mx-auto px-8 py-8">
+        <div class="flex items-end justify-between mb-6">
+            <div>
+                <span class="font-display text-xs font-extrabold tracking-[1px] text-blue-600">CHAPTER 02</span>
+                <h2 class="section-header">Drivetrain</h2>
+            </div>
+        </div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-7">
+            
+            <!-- Drivetrain Info -->
+            <div class="lg:col-span-3 bg-white border border-slate-200 rounded-3xl p-7">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <span class="px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-extrabold tracking-wider rounded-2xl px-3 py-1">SWERVE</span>
+                        <h4 class="font-extrabold text-2xl mt-1">[MK4i] Swerve Modules</h4>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-xs text-emerald-700 font-bold">4x MODULES</div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-3 gap-4 mt-7">
+                    <div>
+                        <div class="text-xs font-semibold text-slate-500">WHEEL TYPE</div>
+                        <div class="font-extrabold">[4" Colson]</div>
+                    </div>
+                    <div>
+                        <div class="text-xs font-semibold text-slate-500">GEARING</div>
+                        <div class="font-extrabold">[L3 (6.75:1)]</div>
+                    </div>
+                    <div>
+                        <div class="text-xs font-semibold text-slate-500">MOTORS</div>
+                        <div class="font-extrabold">[Kraken X60]</div>
+                    </div>
+                </div>
+                
+                <div class="mt-7">
+                    <div class="flex justify-between text-xs mb-1.5">
+                        <span class="font-semibold">Top Speed</span>
+                        <span class="font-extrabold">[17.4] ft/s</span>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-2">
+                        <div class="bg-emerald-600 h-2 rounded-full" style="width: 92%"></div>
+                    </div>
+                </div>
+                
+                <div class="mt-6 pt-5 border-t text-sm">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="font-medium">Steering motors</span> 
+                        <span class="font-extrabold">[4x NEO 550]</span>
+                    </div>
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="font-medium">Drive motors</span> 
+                        <span class="font-extrabold">[4x Kraken X60]</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="font-medium">Gyro</span> 
+                        <span class="font-extrabold">[Pigeon 2.0]</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lg:col-span-2 bg-white border border-slate-200 rounded-3xl p-7 flex flex-col">
+                <h5 class="font-extrabold mb-3">Performance Metrics</h5>
+                
+                <div class="flex-1 space-y-4">
+                    <div class="flex justify-between items-center">
+                        <div class="text-sm">Acceleration (0-[17.4] ft/s)</div>
+                        <div class="font-extrabold">[1.35]s</div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <div class="text-sm">Turning radius</div>
+                        <div class="font-extrabold">0" (pivot)</div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <div class="text-sm">Encoder resolution</div>
+                        <div class="font-extrabold">[2048] CPR</div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <div class="text-sm">Module weight</div>
+                        <div class="font-extrabold">[4.1] lbs</div>
+                    </div>
+                </div>
+                
+                <div class="mt-auto pt-4 border-t text-xs text-center">
+                    <span class="font-semibold">Designed with [SDS MK4i] CAD</span>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    
+    <!-- Mechanisms Section -->
+    <div id="mechanisms" class="binder-section max-w-screen-2xl mx-auto px-8 py-8">
+        <div class="flex items-end justify-between mb-6">
+            <div>
+                <span class="font-display text-xs font-extrabold tracking-[1px] text-blue-600">CHAPTER 03</span>
+                <h2 class="section-header">Mechanisms</h2>
+            </div>
+            <button onclick="showAllMechanisms()" class="hidden md:flex text-sm font-semibold items-center px-4 py-2 text-blue-600 hover:text-blue-700">
+                <span>View all details</span> <i class="fa-solid fa-angle-right ml-2"></i>
+            </button>
+        </div>
+        
+        <!-- Mechanisms Grid -->
+        <div class="mech-grid">
+            
+            <!-- Intake -->
+            <div class="frc-card bg-white border border-slate-200 rounded-3xl p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <span class="px-3 py-1 text-xs font-extrabold tracking-wider bg-orange-100 text-orange-700 px-3 py-[3px] rounded-2xl">INTAKE</span>
+                    </div>
+                    <i class="fa-solid fa-inbox text-xl text-orange-600"></i>
+                </div>
+                
+                <h4 class="font-extrabold text-xl">Intake</h4>
+                <p class="mt-2 text-sm text-slate-600">Dual-stage intake system with active funneling for game piece acquisition.</p>
+                
+                <div class="mt-4 pt-4 border-t grid grid-cols-2 gap-y-3 text-sm">
+                    <div>
+                        <div class="font-medium text-xs text-slate-500">Motors</div>
+                        <div class="font-semibold">[2x NEO 550]</div>
+                    </div>
+                    <div>
+                        <div class="font-medium text-xs text-slate-500">Cycle time</div>
+                        <div class="font-semibold">[1.8]s</div>
+                    </div>
+                    <div>
+                        <div class="font-medium text-xs text-slate-500">Capacity</div>
+                        <div class="font-semibold">[4] pieces</div>
+                    </div>
+                    <div>
+                        <div class="font-medium text-xs text-slate-500">Sensor</div>
+                        <div class="font-semibold">Beam break</div>
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <button onclick="showMechanismModal('intake')" class="w-full text-xs font-extrabold py-[9px] bg-orange-50 hover:bg-orange-100 transition-colors text-orange-700 rounded-2xl text-center">View CAD + Specs</button>
+                </div>
+            </div>
+            
+            <!-- End Effector -->
+            <div class="frc-card bg-white border border-slate-200 rounded-3xl p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <span class="px-3 py-1 text-xs font-extrabold tracking-wider bg-purple-100 text-purple-700 px-3 py-[3px] rounded-2xl">END EFFECTOR</span>
+                    </div>
+                    <i class="fa-solid fa-hand-paper text-xl text-purple-600"></i>
+                </div>
+                
+                <h4 class="font-extrabold text-xl">End Effector</h4>
+                <p class="mt-2 text-sm text-slate-600">Precision gripping and manipulation mechanism for scoring elements.</p>
+                
+                <div class="mt-4 pt-4 border-t grid grid-cols-2 gap-y-3 text-sm">
+                    <div>
+                        <div class="font-medium text-xs text-slate-500">Motors</div>
+                        <div class="font-semibold">[2x NEO 550]</div>
+                    </div>
+                    <div>
+                        <div class="font-medium text-xs text-slate-500">Grip force</div>
+                        <div class="font-semibold">[18] lbs</div>
+                    </div>
+                    <div>
+                        <div class="font-medium text-xs text-slate-500">Actuation</div>
+                        <div class="font-semibold">Servo + linkage</div>
+                    </div>
+                    <div>
+                        <div class="font-medium text-xs text-slate-500">Sensor</div>
+                        <div class="font-semibold">Limit switch</div>
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <button onclick="showMechanismModal('end-effector')" class="w-full text-xs font-extrabold py-[9px] bg-purple-50 hover:bg-purple-100 transition-colors text-purple-700 rounded-2xl text-center">View CAD + Specs</button>
+                </div>
+            </div>
+            
+            <!-- Elevator -->
+            <div class="frc-card bg-white border border-slate-200 rounded-3xl p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <span class="px-3 py-1 text-xs font-extrabold tracking-wider bg-teal-100 text-teal-700 px-3 py-[3px] rounded-2xl">ELEVATOR</span>
+                    </div>
+                    <i class="fa-solid fa-arrows-alt-v text-xl text-teal-600"></i>
+                </div>
+                
+                <h4 class="font-extrabold text-xl">Elevator</h4>
+                <p class="mt-2 text-sm text-slate-600">Telescoping dual-stage elevator for vertical reach and positioning.</p>
+                
+                <div class="mt-4 pt-4 border-t grid grid-cols-2 gap-y-3 text-sm">
+                    <div>
+                        <div class="font-medium text-xs text-slate-500">Motors</div>
+                        <div class="font-semibold">[2x NEO]</div>
+                    </div>
+                    <div>
+                        <div class="font-medium text-xs text-slate-500">Extension</div>
+                        <div class="font-semibold">[63] inches</div>
+                    </div>
+                    <div>
+                        <div class="font-medium text-xs text-slate-500">Lift speed</div>
+                        <div class="font-semibold">[3.4] ft/s</div>
+                    </div>
+                    <div>
+                        <div class="font-medium text-xs text-slate-500">Sensors</div>
+                        <div class="font-semibold">Hall effect + limit</div>
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <button onclick="showMechanismModal('elevator')" class="w-full text-xs font-extrabold py-[9px] bg-teal-50 hover:bg-teal-100 transition-colors text-teal-700 rounded-2xl text-center">View CAD + Specs</button>
+                </div>
+            </div>
+            
+            <!-- Shooter -->
+            <div class="frc-card bg-white border border-slate-200 rounded-3xl p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <span class="px-3 py-1 text-xs font-extrabold tracking-wider bg-red-100 text-red-700 px-3 py-[3px] rounded-2xl">SHOOTER</span>
+                    </div>
+                    <i class="fa-solid fa-bullseye text-xl text-red-600"></i>
+                </div>
+                
+                <h4 class="font-extrabold text-xl">Shooter</h4>
+                <p class="mt-2 text-sm text-slate-600">High-velocity flywheel shooter for long-range scoring.</p>
+                
+                <div class="mt-4 pt-4 border-t grid grid-cols-2 gap-y-3 text-sm">
+                    <div>
+                        <div class="font-medium text-xs text-slate-500">Motors</div>
+                        <div class="font-semibold">[3x Kraken X44]</div>
+                    </div>
+                    <div>
+                        <div class="font-medium text-xs text-slate-500">Max velocity</div>
+                        <div class="font-semibold">[42] ft/s</div>
+                    </div>
+                    <div>
+                        <div class="font-medium text-xs text-slate-500">Accuracy</div>
+                        <div class="font-semibold">±[1.2] in @ [10]ft</div>
+                    </div>
+                    <div>
+                        <div class="font-medium text-xs text-slate-500">Vision</div>
+                        <div class="font-semibold">[Limelight 3]</div>
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <button onclick="showMechanismModal('shooter')" class="w-full text-xs font-extrabold py-[9px] bg-red-50 hover:bg-red-100 transition-colors text-red-700 rounded-2xl text-center">View CAD + Specs</button>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    
+    <!-- CAD Section -->
+    <div id="cad" class="binder-section max-w-screen-2xl mx-auto px-8 py-8">
+        <div class="flex items-end justify-between mb-6">
+            <div>
+                <span class="font-display text-xs font-extrabold tracking-[1px] text-blue-600">CHAPTER 04</span>
+                <h2 class="section-header">CAD &amp; Design</h2>
+            </div>
+            <div>
+            </div>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            
+            <!-- CAD Cards -->
+            <div class="group bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm">
+                <div class="cad-placeholder h-48 flex items-center justify-center relative">
+                    <img src="https://picsum.photos/id/1015/600/400" class="w-full h-full object-cover group-hover:scale-105 transition-transform" alt="Full Robot CAD Assembly">
+                    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/40"></div>
+                    <div class="absolute bottom-3 left-3 px-3 py-1 bg-white/90 text-xs font-extrabold rounded-2xl px-3 text-[#0A2540]">Full Assembly</div>
+                </div>
+                <div class="px-5 py-4 flex items-center justify-between">
+                    <div>
+                        <div class="font-extrabold">Full Assembly</div>
+                        <div class="text-xs text-slate-500">Onshape • [1.4] GB</div>
+                    </div>
+                    <button onclick="viewGoogleDriveModel()" class="text-xs px-3.5 py-2 font-extrabold text-blue-700 bg-blue-100 hover:bg-blue-200 transition-colors rounded-2xl">View</button>
+                </div>
+            </div>
+            
+            <div class="group bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm">
+                <div class="cad-placeholder h-48 flex items-center justify-center relative">
+                    <img src="https://picsum.photos/id/160/600/400" class="w-full h-full object-cover group-hover:scale-105 transition-transform" alt="Swerve Drivetrain CAD">
+                    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/40"></div>
+                    <div class="absolute bottom-3 left-3 px-3 py-1 bg-white/90 text-xs font-extrabold rounded-2xl px-3 text-[#0A2540]">Drivetrain</div>
+                </div>
+                <div class="px-5 py-4 flex items-center justify-between">
+                    <div>
+                        <div class="font-extrabold">Swerve Drivetrain</div>
+                        <div class="text-xs text-slate-500">Onshape • [234] MB</div>
+                    </div>
+                    <button onclick="viewCAD('drivetrain')" class="text-xs px-3.5 py-2 font-extrabold text-blue-700 bg-blue-100 hover:bg-blue-200 transition-colors rounded-2xl">View</button>
+                </div>
+            </div>
+            
+            <div class="group bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm">
+                <div class="cad-placeholder h-48 flex items-center justify-center relative">
+                    <img src="https://picsum.photos/id/251/600/400" class="w-full h-full object-cover group-hover:scale-105 transition-transform" alt="Intake CAD">
+                    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/40"></div>
+                    <div class="absolute bottom-3 left-3 px-3 py-1 bg-white/90 text-xs font-extrabold rounded-2xl px-3 text-[#0A2540]">Intake</div>
+                </div>
+                <div class="px-5 py-4 flex items-center justify-between">
+                    <div>
+                        <div class="font-extrabold">Intake Assembly</div>
+                        <div class="text-xs text-slate-500">Onshape • [118] MB</div>
+                    </div>
+                    <button onclick="viewCAD('intake')" class="text-xs px-3.5 py-2 font-extrabold text-blue-700 bg-blue-100 hover:bg-blue-200 transition-colors rounded-2xl">View</button>
+                </div>
+            </div>
+            
+            <div class="group bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm">
+                <div class="cad-placeholder h-48 flex items-center justify-center relative">
+                    <img src="https://picsum.photos/id/201/600/400" class="w-full h-full object-cover group-hover:scale-105 transition-transform" alt="Scorer CAD">
+                    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/40"></div>
+                    <div class="absolute bottom-3 left-3 px-3 py-1 bg-white/90 text-xs font-extrabold rounded-2xl px-3 text-[#0A2540]">Shooter</div>
+                </div>
+                <div class="px-5 py-4 flex items-center justify-between">
+                    <div>
+                        <div class="font-extrabold">Shooter</div>
+                        <div class="text-xs text-slate-500">Onshape • [189] MB</div>
+                    </div>
+                    <button onclick="viewCAD('scorer')" class="text-xs px-3.5 py-2 font-extrabold text-blue-700 bg-blue-100 hover:bg-blue-200 transition-colors rounded-2xl">View</button>
+                </div>
+            </div>
+            
+            <!-- End Effector -->
+            <div class="group bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm">
+                <div class="cad-placeholder h-48 flex items-center justify-center relative">
+                    <img src="https://picsum.photos/id/251/600/400" class="w-full h-full object-cover group-hover:scale-105 transition-transform" alt="End Effector CAD">
+                    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/40"></div>
+                    <div class="absolute bottom-3 left-3 px-3 py-1 bg-white/90 text-xs font-extrabold rounded-2xl px-3 text-[#0A2540]">End Effector</div>
+                </div>
+                <div class="px-5 py-4 flex items-center justify-between">
+                    <div>
+                        <div class="font-extrabold">End Effector</div>
+                        <div class="text-xs text-slate-500">Onshape • [142] MB</div>
+                    </div>
+                    <button onclick="viewCAD('end-effector')" class="text-xs px-3.5 py-2 font-extrabold text-blue-700 bg-blue-100 hover:bg-blue-200 transition-colors rounded-2xl">View</button>
+                </div>
+            </div>
+            
+            <!-- Elevator -->
+            <div class="group bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm">
+                <div class="cad-placeholder h-48 flex items-center justify-center relative">
+                    <img src="https://picsum.photos/id/160/600/400" class="w-full h-full object-cover group-hover:scale-105 transition-transform" alt="Elevator CAD">
+                    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/40"></div>
+                    <div class="absolute bottom-3 left-3 px-3 py-1 bg-white/90 text-xs font-extrabold rounded-2xl px-3 text-[#0A2540]">Elevator</div>
+                </div>
+                <div class="px-5 py-4 flex items-center justify-between">
+                    <div>
+                        <div class="font-extrabold">Elevator</div>
+                        <div class="text-xs text-slate-500">Onshape • [176] MB</div>
+                    </div>
+                    <button onclick="viewCAD('elevator')" class="text-xs px-3.5 py-2 font-extrabold text-blue-700 bg-blue-100 hover:bg-blue-200 transition-colors rounded-2xl">View</button>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    
+
+    
+    <!-- Footer / Resources -->
+    <div class="max-w-screen-2xl mx-auto px-8 py-10 border-t border-slate-200 mt-6">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-y-4">
+            <div>
+                <span class="font-extrabold">2026 CADathon Tech Binder</span>
+                <span class="block text-xs text-slate-500 mt-0.5">Last updated: [January 12, 2026]</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Mechanism Modal -->
+    <div id="mechanism-modal" onclick="hideMechanismModal()" class="hidden fixed inset-0 bg-black/70 flex items-end md:items-center justify-center z-[999]">
+        <div onclick="event.stopImmediatePropagation()" class="bg-white w-full md:w-[540px] md:rounded-3xl md:m-4 rounded-t-3xl p-6 md:p-7">
+            <div class="flex justify-between items-center mb-5">
+                <div id="modal-title" class="font-extrabold text-2xl"></div>
+                <button onclick="hideMechanismModal()" class="text-3xl text-slate-300 hover:text-slate-600 transition-colors">&times;</button>
+            </div>
+            
+            <div id="modal-content" class="text-sm">
+                <!-- Populated via JS -->
+            </div>
+            
+            <div class="mt-6 pt-4 border-t flex justify-end gap-x-2">
+                <button onclick="hideMechanismModal()" class="px-5 py-2.5 text-sm font-bold px-6 rounded-3xl border">Close</button>
+                <button onclick="downloadMechanismPDF()" class="px-5 py-2.5 text-sm font-extrabold px-6 bg-[#0A2540] text-white rounded-3xl">Download PDF</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        function initializeTailwind() {
+            document.documentElement.style.setProperty('--accent', '#0A2540');
+            
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            'display': ['Space Grotesk', 'Inter', 'system-ui', 'sans-serif']
+                        }
+                    }
+                }
+            };
+        }
+        
+        function initNavbar() {
+            const navbar = document.getElementById('navbar');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 30) {
+                    navbar.classList.add('nav-scrolled', 'shadow-sm');
+                } else {
+                    navbar.classList.remove('nav-scrolled', 'shadow-sm');
+                }
+            });
+            
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            if (mobileBtn) {
+                mobileBtn.addEventListener('click', () => {
+                    const navLinks = document.createElement('div');
+                    navLinks.className = `fixed inset-0 bg-white z-[999] flex flex-col p-5 md:hidden`;
+                    navLinks.innerHTML = `
+                        <div class="flex justify-between items-center px-2 pb-4 border-b">
+                            <div class="flex items-center gap-x-3">
+                                <div class="w-9 h-9 bg-[#0A2540] flex items-center justify-center rounded-2xl">
+                                    <span class="text-white font-display text-3xl font-black tracking-tighter">CAD</span>
+                                </div>
+                                <span class="font-display text-3xl font-extrabold tracking-tighter">Tech Binder</span>
+                            </div>
+                            <button class="w-10 h-10 text-3xl">&times;</button>
+                        </div>
+                        
+                        <div class="flex flex-col py-3 px-1 text-lg">
+                            <a href="#overview" onclick="document.getElementById('overview').scrollIntoView({ behavior: 'smooth' }); document.querySelector('.fixed').remove(); return false;" class="py-3 px-4 font-medium nav-link">Overview</a>
+                            <a href="#drivetrain" onclick="document.getElementById('drivetrain').scrollIntoView({ behavior: 'smooth' }); document.querySelector('.fixed').remove(); return false;" class="py-3 px-4 font-medium nav-link">Drivetrain</a>
+                            <a href="#mechanisms" onclick="document.getElementById('mechanisms').scrollIntoView({ behavior: 'smooth' }); document.querySelector('.fixed').remove(); return false;" class="py-3 px-4 font-medium nav-link">Mechanisms</a>
+                            <a href="#cad" onclick="document.getElementById('cad').scrollIntoView({ behavior: 'smooth' }); document.querySelector('.fixed').remove(); return false;" class="py-3 px-4 font-medium nav-link">CAD</a>
+        
+                        </div>
+                        
+                        <div class="mt-auto px-4 pt-4 border-t">
+                            <button onclick="downloadBinder(); document.querySelector('.fixed').remove()" class="w-full py-3 flex items-center justify-center bg-[#0A2540] text-white font-bold text-sm rounded-3xl">
+                                Download Full PDF Binder
+                            </button>
+                        </div>
+                    `;
+                    
+                    document.body.appendChild(navLinks);
+                    
+                    navLinks.querySelector('button').addEventListener('click', () => {
+                        navLinks.remove();
+                    });
+                    
+                    navLinks.querySelectorAll('a').forEach(link => {
+                        link.addEventListener('click', () => {
+                            navLinks.remove();
+                        });
+                    });
+                });
+            }
+            
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = ['overview', 'drivetrain', 'mechanisms', 'cad', 'electronics'];
+            
+            window.addEventListener('scroll', () => {
+                let current = '';
+                
+                sections.forEach(sectionId => {
+                    const sectionEl = document.getElementById(sectionId);
+                    if (!sectionEl) return;
+                    
+                    const sectionTop = sectionEl.getBoundingClientRect().top;
+                    if (sectionTop <= 140) {
+                        current = sectionId;
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('nav-active');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('nav-active');
+                    }
+                });
+            });
+        }
+        
+        function showMechanismModal(type) {
+            const modal = document.getElementById('mechanism-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalContent = document.getElementById('modal-content');
+            
+            let contentHTML = '';
+            
+            if (type === 'intake') {
+                modalTitle.innerHTML = `Intake`;
+                contentHTML = `
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex items-center gap-x-2 mb-3">
+                                <span class="px-3 py-1 text-xs font-extrabold bg-orange-100 text-orange-700 px-3 py-[3px] rounded-2xl">INTAKE</span>
+                            </div>
+                            
+                            <div class="text-sm">
+                                The intake subsystem uses a two-stage roller system with active funneling arms to reliably collect game pieces. 
+                                It features a high-grip intake roller for consistent acquisition.
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="font-extrabold mb-2 text-sm">Specifications</div>
+                            <table class="w-full text-sm spec-table">
+                                <tr class="border-b"><td class="py-2 px-3 text-slate-500">Motors</td><td class="py-2 px-3 font-extrabold">[2x NEO 550]</td></tr>
+                                <tr class="border-b"><td class="py-2 px-3 text-slate-500">Gear ratio</td><td class="py-2 px-3 font-extrabold">[8:1]</td></tr>
+                                <tr class="border-b"><td class="py-2 px-3 text-slate-500">Max intake speed</td><td class="py-2 px-3 font-extrabold">[14] ft/s</td></tr>
+                                <tr><td class="py-2 px-3 text-slate-500">Weight</td><td class="py-2 px-3 font-extrabold">[8.4] lbs</td></tr>
+                            </table>
+                        </div>
+                        
+                        <div>
+                            <div class="font-extrabold mb-2 text-sm">Sensors</div>
+                            <div class="flex flex-wrap gap-2">
+                                <div class="px-3 py-1 text-xs font-semibold bg-orange-100 text-orange-700 px-3 py-[3px] rounded-2xl">Beam break (intake)</div>
+                                <div class="px-3 py-1 text-xs font-semibold bg-orange-100 text-orange-700 px-3 py-[3px] rounded-2xl">Color sensor</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'end-effector') {
+                modalTitle.innerHTML = `End Effector`;
+                contentHTML = `
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex items-center gap-x-2 mb-3">
+                                <span class="px-3 py-1 text-xs font-extrabold bg-purple-100 text-purple-700 px-3 py-[3px] rounded-2xl">END EFFECTOR</span>
+                            </div>
+                            
+                            <div class="text-sm">
+                                The end effector is a precision gripping mechanism designed for secure manipulation and placement of scoring elements.
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="font-extrabold mb-2 text-sm">Specifications</div>
+                            <table class="w-full text-sm spec-table">
+                                <tr class="border-b"><td class="py-2 px-3 text-slate-500">Motors</td><td class="py-2 px-3 font-extrabold">[2x NEO 550]</td></tr>
+                                <tr class="border-b"><td class="py-2 px-3 text-slate-500">Grip force</td><td class="py-2 px-3 font-extrabold">[18] lbs</td></tr>
+                                <tr class="border-b"><td class="py-2 px-3 text-slate-500">Actuation</td><td class="py-2 px-3 font-extrabold">Servo + linkage</td></tr>
+                                <tr><td class="py-2 px-3 text-slate-500">Weight</td><td class="py-2 px-3 font-extrabold">[6.2] lbs</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'elevator') {
+                modalTitle.innerHTML = `Elevator`;
+                contentHTML = `
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex items-center gap-x-2 mb-3">
+                                <span class="px-3 py-1 text-xs font-extrabold bg-teal-100 text-teal-700 px-3 py-[3px] rounded-2xl">ELEVATOR</span>
+                            </div>
+                            
+                            <div class="text-sm">
+                                The telescoping dual-stage elevator provides vertical reach for scoring at multiple heights.
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="font-extrabold mb-2 text-sm">Specifications</div>
+                            <table class="w-full text-sm spec-table">
+                                <tr class="border-b"><td class="py-2 px-3 text-slate-500">Motors</td><td class="py-2 px-3 font-extrabold">[2x NEO]</td></tr>
+                                <tr class="border-b"><td class="py-2 px-3 text-slate-500">Stages</td><td class="py-2 px-3 font-extrabold">2-stage telescoping</td></tr>
+                                <tr class="border-b"><td class="py-2 px-3 text-slate-500">Max extension</td><td class="py-2 px-3 font-extrabold">[63] inches</td></tr>
+                                <tr><td class="py-2 px-3 text-slate-500">Weight</td><td class="py-2 px-3 font-extrabold">[21.2] lbs</td></tr>
+                            </table>
+                        </div>
+                        
+                        <div>
+                            <div class="font-extrabold mb-2 text-sm">Safety Features</div>
+                            <div class="flex flex-wrap gap-2">
+                                <div class="px-3 py-1 text-xs font-semibold bg-teal-100 text-teal-700 px-3 py-[3px] rounded-2xl">Dual hall effect sensors</div>
+                                <div class="px-3 py-1 text-xs font-semibold bg-teal-100 text-teal-700 px-3 py-[3px] rounded-2xl">Mechanical stops</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'shooter') {
+                modalTitle.innerHTML = `Shooter`;
+                contentHTML = `
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex items-center gap-x-2 mb-3">
+                                <span class="px-3 py-1 text-xs font-extrabold bg-red-100 text-red-700 px-3 py-[3px] rounded-2xl">SHOOTER</span>
+                            </div>
+                            
+                            <div class="text-sm">
+                                The high-velocity flywheel shooter is designed for accurate long-range scoring with integrated vision targeting.
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="font-extrabold mb-2 text-sm">Specifications</div>
+                            <table class="w-full text-sm spec-table">
+                                <tr class="border-b"><td class="py-2 px-3 text-slate-500">Flywheel motors</td><td class="py-2 px-3 font-extrabold">[3x Kraken X44]</td></tr>
+                                <tr class="border-b"><td class="py-2 px-3 text-slate-500">Shooter RPM</td><td class="py-2 px-3 font-extrabold">[4600] RPM (max)</td></tr>
+                                <tr class="border-b"><td class="py-2 px-3 text-slate-500">Accuracy</td><td class="py-2 px-3 font-extrabold">±[1.2] in @ [10]ft</td></tr>
+                                <tr><td class="py-2 px-3 text-slate-500">Weight</td><td class="py-2 px-3 font-extrabold">[15.8] lbs</td></tr>
+                            </table>
+                        </div>
+                        
+                        <div>
+                            <div class="font-extrabold mb-2 text-sm">Vision System</div>
+                            <div class="text-sm">[Limelight 3G] with custom AprilTag pipeline for scoring alignment.</div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            modalContent.innerHTML = contentHTML;
+            modal.style.display = 'flex';
+            modal.classList.remove('hidden');
+        }
+        
+        function hideMechanismModal() {
+            const modal = document.getElementById('mechanism-modal');
+            modal.style.display = 'none';
+            modal.classList.add('hidden');
+        }
+        
+        function downloadBinder() {
+            const downloadBtn = document.createElement('div');
+            downloadBtn.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translate(-50%,0);z-index:9999';
+            downloadBtn.innerHTML = `
+                <div class="flex items-center px-5 py-3 bg-emerald-600 text-white font-extrabold shadow-lg rounded-3xl px-6">
+                    <i class="fa-solid fa-check mr-3"></i> 
+                    <span>Downloading [Team_Vortex_Backshot_2026_CADathon_TechBinder.pdf]...</span>
+                </div>
+            `;
+            
+            document.body.appendChild(downloadBtn);
+            
+            setTimeout(() => {
+                downloadBtn.remove();
+                
+                const link = document.createElement('a');
+                link.href = '#';
+                link.download = 'Team_Vortex_Backshot_2026_CADathon_TechBinder.pdf';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                
+                const toast = document.createElement('div');
+                toast.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translate(-50%,0);z-index:9999';
+                toast.innerHTML = `
+                    <div class="px-5 py-3 bg-white shadow-xl border text-sm font-medium flex items-center rounded-3xl px-6">
+                        <span>Thanks! PDF downloaded successfully.</span>
+                    </div>
+                `;
+                document.body.appendChild(toast);
+                
+                setTimeout(function() {
+                    toast.style.transition = 'all .25s ease';
+                    toast.style.opacity = '0';
+                    setTimeout(() => toast.remove(), 200);
+                }, 2400);
+            }, 1700);
+        }
+        
+        function downloadCAD() {
+            const toast = document.createElement('div');
+            toast.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translate(-50%,0);z-index:9999';
+            toast.innerHTML = `
+                <div class="px-5 py-[9px] bg-emerald-600 text-white text-sm font-bold flex items-center gap-x-3 shadow-xl px-5 rounded-3xl">
+                    <div>Downloading all CAD files (ZIP, [2.8] GB)...</div>
+                </div>
+            `;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+                
+                const successToast = document.createElement('div');
+                successToast.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translate(-50%,0);z-index:9999';
+                successToast.innerHTML = `
+                    <div class="px-5 py-3 bg-white shadow-xl border px-6 text-sm flex items-center gap-x-3 font-medium rounded-3xl">
+                        <span>CAD files downloaded.</span>
+                    </div>
+                `;
+                document.body.appendChild(successToast);
+                
+                setTimeout(() => {
+                    successToast.style.transition = 'all 0.3s';
+                    successToast.style.opacity = '0';
+                    setTimeout(() => successToast.remove(), 250);
+                }, 2400);
+            }, 2300);
+        }
+        
+        function viewCAD(type) {
+            let title = "";
+            
+            const glbUrl = "https://cdn.jsdelivr.net/gh/the815406-ui/testing-cad/3_-_Shooter.glb";
+            const githubUrl = "https://github.com/the815406-ui/testing-cad/blob/main/3_-_Shooter.glb";
+            
+            switch(type) {
+                case 'drivetrain':
+                    title = "Swerve Drivetrain";
+                    break;
+                case 'intake':
+                    title = "Intake Assembly";
+                    break;
+                case 'scorer':
+                    title = "Shooter";
+                    break;
+                default:
+                    title = type.charAt(0).toUpperCase() + type.slice(1);
+            }
+            
+            openCADViewer(title, glbUrl, githubUrl);
+        }
+
+        // Reusable CAD Viewer Function
+        function openCADViewer(title, glbUrl, onshapeUrl = null) {
+            const modal = document.createElement('div');
+            modal.className = `fixed inset-0 bg-black/80 flex items-center justify-center z-[999] p-4`;
+            
+            const onshapeButton = onshapeUrl 
+                ? `<button onclick="window.open('${onshapeUrl}', '_blank')" 
+                          class="px-5 py-[9px] flex items-center bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold px-5 transition-colors rounded-3xl">
+                      <i class="fa-solid fa-external-link-alt mr-2"></i> 
+                      <span>View on Onshape</span>
+                   </button>` 
+                : '';
+            
+            modal.innerHTML = `
+                <div class="bg-white w-full max-w-[1000px] rounded-3xl shadow-2xl flex flex-col" style="max-height: 90vh;">
+                    
+                    <!-- Header -->
+                    <div class="px-6 py-4 flex items-center justify-between border-b bg-slate-50 flex-shrink-0">
+                        <div>
+                            <span class="font-extrabold text-xl">${title}</span>
+                            <span class="block text-xs text-slate-500">GLB Model</span>
+                        </div>
+                        <div class="flex items-center gap-x-3">
+                            ${onshapeButton}
+                            <button onclick="event.target.closest('.fixed').remove()" 
+                                    class="px-4 py-2 text-sm font-extrabold px-5 text-slate-600 hover:text-slate-900">Close</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Viewer Area -->
+                    <div class="p-3 bg-slate-100 flex-shrink-0" style="height: 560px;">
+                        <div id="model-viewer-container" 
+                             style="width: 100%; height: 100%; border-radius: 12px; overflow: hidden; background: #f8fafc; display: flex; align-items: center; justify-content: center;">
+                            <div class="text-center">
+                                <i class="fa-solid fa-cube text-6xl text-slate-400 mb-4"></i>
+                                <p class="text-slate-600 font-medium">Loading 3D Model...</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Footer -->
+                    <div class="px-6 py-3 bg-white flex items-center justify-between text-xs text-slate-500 border-t flex-shrink-0">
+                        <div class="flex items-center gap-x-4">
+                            <div>Interactive 3D Viewer • Drag to rotate • Scroll to zoom</div>
+                            <button onclick="window.open('${glbUrl}', '_blank')" 
+                                    class="text-blue-600 hover:text-blue-700 font-medium flex items-center gap-x-1">
+                                <i class="fa-solid fa-download text-xs"></i>
+                                <span>Download GLB</span>
+                            </button>
+                        </div>
+                        <div class="font-medium">Last updated: [Jan 10, 2026]</div>
+                    </div>
+                    
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Load model-viewer
+            const loadModelViewer = () => {
+                return new Promise((resolve, reject) => {
+                    if (window.customElements.get('model-viewer')) {
+                        resolve();
+                        return;
+                    }
+                    
+                    const script = document.createElement('script');
+                    script.type = 'module';
+                    script.src = 'https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js';
+                    script.onload = () => resolve();
+                    script.onerror = () => reject();
+                    document.head.appendChild(script);
+                });
+            };
+            
+            loadModelViewer().then(() => {
+                const container = modal.querySelector('#model-viewer-container');
+                if (!container) return;
+                
+                container.innerHTML = `
+                    <model-viewer 
+                        src="${glbUrl}" 
+                        alt="${title}"
+                        ar 
+                        ar-modes="webxr scene-viewer quick-look"
+                        shadow-intensity="1" 
+                        camera-controls 
+                        auto-rotate 
+                        style="width: 100%; height: 100%; background: #f8fafc;"
+                        exposure="1.0"
+                        shadow-softness="0.5">
+                    </model-viewer>
+                `;
+            }).catch(() => {
+                const container = modal.querySelector('#model-viewer-container');
+                if (container) {
+                    container.innerHTML = `
+                        <div class="text-center p-8">
+                            <i class="fa-solid fa-exclamation-triangle text-4xl text-orange-400 mb-3"></i>
+                            <p class="text-slate-600 mb-1">Unable to load 3D viewer.</p>
+                            <p class="text-xs text-slate-400 mb-4">The model may be too large or incompatible.</p>
+                            
+                            <div class="flex gap-3 justify-center">
+                                ${onshapeUrl ? `<button onclick="window.open('${onshapeUrl}', '_blank')" 
+                                        class="px-6 py-2.5 bg-emerald-600 text-white rounded-2xl text-sm font-bold">
+                                    View on Onshape
+                                </button>` : ''}
+                                <button onclick="window.open('${glbUrl}', '_blank')" 
+                                        class="px-6 py-2.5 bg-white border text-slate-700 rounded-2xl text-sm font-bold">
+                                    Download GLB
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+        }
+
+        // Legacy function for Full Assembly (kept for backward compatibility)
+        function viewGoogleDriveModel() {
+            openCADViewer(
+                "Backshot — Full Robot Assembly",
+                "https://cdn.jsdelivr.net/gh/the815406-ui/testing-cad/3_-_Shooter.glb",
+                "https://github.com/the815406-ui/testing-cad/blob/main/3_-_Shooter.glb"
+            );
+        }
+        
+        function showWiringDiagram() {
+            const modal = document.createElement('div');
+            modal.className = `fixed inset-0 bg-black/70 flex items-center justify-center z-[999]`;
+            
+            modal.innerHTML = `
+                <div onclick="event.target.remove()" class="max-w-[780px] w-full mx-4 bg-white rounded-3xl p-1">
+                    <div class="px-6 pt-5 pb-3 flex justify-between items-center">
+                        <div>
+                            <span class="font-extrabold text-xl">Wiring Diagram</span>
+                            <span class="block text-xs text-slate-500">Full electrical schematic • 2026 Backshot</span>
+                        </div>
+                        <button onclick="event.target.closest('.fixed').remove()" class="px-4 py-2 text-sm font-extrabold">Close</button>
+                    </div>
+                    
+                    <div class="px-6 pb-6">
+                        <div class="rounded-2xl overflow-hidden border border-slate-200">
+                            <div class="bg-gradient-to-br from-slate-700 to-slate-900 h-[380px] flex flex-col p-6 text-white">
+                                <div class="flex-1 flex flex-col justify-center items-center">
+                                    <div class="text-center">
+                                        <i class="fa-solid fa-project-diagram fa-2x mb-3 text-white/60"></i>
+                                        <div class="font-extrabold">Interactive Wiring Diagram</div>
+                                        <div class="text-xs text-white/60 mt-1">High-resolution wiring schematic available</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex justify-between text-xs">
+                                    <div>
+                                        <div class="font-extrabold">CAN Bus</div>
+                                        <div class="text-white/60">RoboRIO → PDH → Motors</div>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="font-extrabold">Power</div>
+                                        <div class="text-white/60">24V + 12V rails</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between px-1 mt-4">
+                            <div>
+                                <button onclick="event.target.closest('.fixed').remove()" class="px-4 py-2 text-xs font-extrabold flex items-center text-blue-700">
+                                    <i class="fa-solid fa-download mr-2"></i> 
+                                    <span>Download PDF</span>
+                                </button>
+                            </div>
+                            
+                            <div>
+                                <button onclick="event.target.closest('.fixed').remove()" class="px-4 py-2 text-xs font-extrabold flex items-center bg-emerald-600 text-white px-5 transition-colors rounded-3xl">
+                                    <span>View full schematic</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+        }
+        
+        function downloadMechanismPDF() {
+            const modal = document.getElementById('mechanism-modal');
+            modal.style.transition = 'all .2s ease';
+            modal.style.opacity = '0';
+            
+            setTimeout(() => {
+                modal.style.opacity = '1';
+                modal.style.display = 'none';
+                modal.style.transition = '';
+                modal.classList.add('hidden');
+                
+                const toastContainer = document.createElement('div');
+                toastContainer.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translate(-50%,0);z-index:9999';
+                toastContainer.innerHTML = `
+                    <div class="px-5 py-3 bg-white shadow-xl border flex items-center gap-x-3 px-6 text-sm font-medium rounded-3xl">
+                        <span>Mechanism PDF downloaded successfully.</span>
+                    </div>
+                `;
+                document.body.appendChild(toastContainer);
+                
+                setTimeout(function() {
+                    toastContainer.style.transition = 'all .25s';
+                    toastContainer.style.opacity = '0';
+                    setTimeout(function() {
+                        toastContainer.remove();
+                    }, 250);
+                }, 2600);
+            }, 250);
+        }
+        
+        function showAllMechanisms() {
+            const mechanismsSection = document.getElementById('mechanisms');
+            mechanismsSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            setTimeout(() => {
+                mechanismsSection.style.transitionDuration = '300ms';
+                mechanismsSection.style.boxShadow = '0 0 0 4px rgb(59 130 246 / 0.15)';
+                
+                setTimeout(() => {
+                    mechanismsSection.style.boxShadow = 'none';
+                }, 1400);
+            }, 900);
+        }
+        
+        function contactTeam() {
+            const modal = document.createElement('div');
+            modal.className = `fixed inset-0 bg-black/70 flex items-center justify-center z-[999]`;
+            modal.innerHTML = `
+                <div onclick="event.target.remove()" class="max-w-md mx-4 w-full bg-white p-7 rounded-3xl">
+                    <div class="flex justify-between mb-4">
+                        <div class="font-extrabold text-2xl">Contact Team Vortex</div>
+                        <button onclick="event.target.closest('.fixed').remove()" class="text-3xl leading-none text-slate-300 hover:text-slate-600">&times;</button>
+                    </div>
+                    
+                    <div class="text-sm">
+                        <div class="mb-5">For questions about our CADathon design, CAD files, or mechanical specs, please reach out.</div>
+                        
+                        <div class="mb-2">
+                            <div class="font-extrabold text-sm">Email</div>
+                            <div class="text-blue-700 font-bold">[tech@teamvortex.org]</div>
+                        </div>
+                        
+                        <div class="mb-5">
+                            <div class="font-extrabold text-sm">Chief Delphi</div>
+                            <div><a href="https://www.chiefdelphi.com" target="_blank" class="font-semibold text-blue-700 hover:underline">View thread</a></div>
+                        </div>
+                        
+                        <div class="pt-4 border-t text-xs">
+                            <div>Follow us on:</div>
+                            <div class="flex gap-x-4 mt-2">
+                                <a href="#" class="font-extrabold text-xs"><i class="fa-brands fa-instagram"></i> Instagram</a>
+                                <a href="#" class="font-extrabold text-xs"><i class="fa-brands fa-youtube"></i> YouTube</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+        
+        function initializeEverything() {
+            initializeTailwind();
+            initNavbar();
+            
+            document.addEventListener('keydown', function(e) {
+                if (e.key === "?" && document.activeElement.tagName === "BODY") {
+                    e.preventDefault();
+                    const overview = document.getElementById('overview');
+                    overview.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+            
+            const logo = document.querySelector('.flex.items-center.gap-x-3');
+            if (logo) {
+                logo.style.cursor = 'pointer';
+                logo.addEventListener('click', () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+            
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        e.preventDefault();
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+            
+            console.log('%c[FRC CADathon Tech Binder] Generic placeholder initialized.', 'color:#64748b');
+        }
+        
+        window.onload = function() {
+            initializeEverything();
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a1c1c5faefd2e0b7',t:'MTc4NDIxMjk0NQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
